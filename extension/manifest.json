@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "滑動翻頁",
+  "version": "1.0.0",
+  "description": "按住滑鼠右鍵拖曳以翻頁，或執行自訂手勢。",
+  "permissions": ["storage", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "icons": {
+    "16": "mouse-16.png",
+    "32": "mouse-32.png",
+    "48": "mouse-48.png",
+    "128": "mouse-128.png"
+  },
+  "action": {
+    "default_title": "滑動翻頁",
+    "default_icon": { "16": "mouse-16.png", "32": "mouse-32.png" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["settings.js", "popup.js", "gestures.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
